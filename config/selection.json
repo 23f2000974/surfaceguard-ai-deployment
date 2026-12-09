@@ -1,0 +1,203 @@
+{
+  "selected": {
+    "name": "ensemble_50",
+    "weights": {
+      "fpn_resnet50": 0.5,
+      "unet_effb4": 0.5
+    },
+    "settings": [
+      {
+        "threshold": 0.2,
+        "min_area": 128,
+        "peak_threshold": 0.0
+      },
+      {
+        "threshold": 0.2,
+        "min_area": 16,
+        "peak_threshold": 0.0
+      },
+      {
+        "threshold": 0.2,
+        "min_area": 128,
+        "peak_threshold": 0.0
+      },
+      {
+        "threshold": 0.2,
+        "min_area": 256,
+        "peak_threshold": 0.0
+      }
+    ],
+    "calibration_metrics": {
+      "foreground_dice": 0.6291251126054946,
+      "fp_area_score": 0.9990832742403495,
+      "empty_accuracy": 0.9261867501304121,
+      "negative_pair_false_positive_rate": 0.07381324986958793,
+      "pixel_macro_f1": 0.5760136092825818,
+      "pixel_accuracy": 0.9957568852371872,
+      "proxy_score": 0.7328229086849574
+    },
+    "selection_rule": "predeclared final ensemble"
+  },
+  "candidates": [
+    {
+      "name": "scratch_unet",
+      "weights": {
+        "scratch_unet": 1.0
+      },
+      "settings": [
+        {
+          "threshold": 0.2,
+          "min_area": 128,
+          "peak_threshold": 0.95
+        },
+        {
+          "threshold": 0.3,
+          "min_area": 0,
+          "peak_threshold": 0.95
+        },
+        {
+          "threshold": 0.3,
+          "min_area": 0,
+          "peak_threshold": 0.95
+        },
+        {
+          "threshold": 0.4,
+          "min_area": 512,
+          "peak_threshold": 0.0
+        }
+      ],
+      "calibration_metrics": {
+        "foreground_dice": 0.5486668409014005,
+        "fp_area_score": 0.9936469897218962,
+        "empty_accuracy": 0.7269170579029735,
+        "negative_pair_false_positive_rate": 0.27308294209702655,
+        "pixel_macro_f1": 0.3298989220733912,
+        "pixel_accuracy": 0.9898387257188324,
+        "proxy_score": 0.655487892365657
+      }
+    },
+    {
+      "name": "fpn_resnet50",
+      "weights": {
+        "fpn_resnet50": 1.0
+      },
+      "settings": [
+        {
+          "threshold": 0.2,
+          "min_area": 128,
+          "peak_threshold": 0.0
+        },
+        {
+          "threshold": 0.2,
+          "min_area": 128,
+          "peak_threshold": 0.0
+        },
+        {
+          "threshold": 0.2,
+          "min_area": 0,
+          "peak_threshold": 0.0
+        },
+        {
+          "threshold": 0.2,
+          "min_area": 128,
+          "peak_threshold": 0.0
+        }
+      ],
+      "calibration_metrics": {
+        "foreground_dice": 0.6004029996978154,
+        "fp_area_score": 0.9989820953353221,
+        "empty_accuracy": 0.9243609806990088,
+        "negative_pair_false_positive_rate": 0.07563901930099115,
+        "pixel_macro_f1": 0.5553554659215939,
+        "pixel_accuracy": 0.9952409811580882,
+        "proxy_score": 0.7125146169254362
+      }
+    },
+    {
+      "name": "unet_effb4",
+      "weights": {
+        "unet_effb4": 1.0
+      },
+      "settings": [
+        {
+          "threshold": 0.2,
+          "min_area": 128,
+          "peak_threshold": 0.0
+        },
+        {
+          "threshold": 0.25,
+          "min_area": 128,
+          "peak_threshold": 0.0
+        },
+        {
+          "threshold": 0.2,
+          "min_area": 0,
+          "peak_threshold": 0.0
+        },
+        {
+          "threshold": 0.25,
+          "min_area": 512,
+          "peak_threshold": 0.0
+        }
+      ],
+      "calibration_metrics": {
+        "foreground_dice": 0.6411898474086458,
+        "fp_area_score": 0.9986704358820748,
+        "empty_accuracy": 0.834376630151278,
+        "negative_pair_false_positive_rate": 0.16562336984872195,
+        "pixel_macro_f1": 0.5111002301058369,
+        "pixel_accuracy": 0.9955240278101679,
+        "proxy_score": 0.7320046433775947
+      }
+    },
+    {
+      "name": "ensemble_50",
+      "weights": {
+        "fpn_resnet50": 0.5,
+        "unet_effb4": 0.5
+      },
+      "settings": [
+        {
+          "threshold": 0.2,
+          "min_area": 128,
+          "peak_threshold": 0.0
+        },
+        {
+          "threshold": 0.2,
+          "min_area": 16,
+          "peak_threshold": 0.0
+        },
+        {
+          "threshold": 0.2,
+          "min_area": 128,
+          "peak_threshold": 0.0
+        },
+        {
+          "threshold": 0.2,
+          "min_area": 256,
+          "peak_threshold": 0.0
+        }
+      ],
+      "calibration_metrics": {
+        "foreground_dice": 0.6291251126054946,
+        "fp_area_score": 0.9990832742403495,
+        "empty_accuracy": 0.9261867501304121,
+        "negative_pair_false_positive_rate": 0.07381324986958793,
+        "pixel_macro_f1": 0.5760136092825818,
+        "pixel_accuracy": 0.9957568852371872,
+        "proxy_score": 0.7328229086849574
+      },
+      "selection_rule": "predeclared final ensemble"
+    }
+  ],
+  "classes": [
+    "defect_a",
+    "defect_b",
+    "defect_c",
+    "defect_d"
+  ],
+  "config_id": "e6e9ea9328d3751637d1a3f4fa7a9eca57108f78680ca74aa12040860c50e5fe",
+  "tta_mode": "hv",
+  "selection_split": "predeclared ensemble; calibration-only individual baselines",
+  "score_definition": "approximate metric, not official evaluator"
+}
