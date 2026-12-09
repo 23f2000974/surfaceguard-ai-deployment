@@ -1,6 +1,9 @@
 
 import json
+import os
 from pathlib import Path
+
+from huggingface_hub import hf_hub_download
 
 import spaces
 import cv2
@@ -34,11 +37,26 @@ def build_model(name):
         return smp.Unet(encoder_name='efficientnet-b4', encoder_weights=None, in_channels=3, classes=4, activation=None)
     raise ValueError(f'Unsupported ensemble model: {name}')
 
+# Download checkpoints from a separate Hugging Face Model repository.
+# Configure MODEL_REPO_ID in your Space variables (example: username/surfaceguard-ai-models).
+MODEL_REPO_ID = os.getenv('MODEL_REPO_ID', '').strip()
+HF_TOKEN = os.getenv('HF_TOKEN')  # Set only if the model repo is private.
+
+if not MODEL_REPO_ID:
+    raise RuntimeError(
+        'Set MODEL_REPO_ID in Hugging Face Space variables, e.g. '
+        'your-username/surfaceguard-ai-models'
+    )
+
 MODELS = {}
 for name in WEIGHTS:
-    path = ROOT / 'models' / f'{name}_best.pt'
-    if not path.is_file():
-        raise FileNotFoundError(f'Missing model: {path}. Upload trained checkpoints from Kaggle.')
+    filename = f'{name}_best.pt'
+    path = hf_hub_download(
+        repo_id=MODEL_REPO_ID,
+        filename=filename,
+        repo_type='model',
+        token=HF_TOKEN,
+    )
     ckpt = torch.load(path, map_location='cpu', weights_only=True)
     assert ckpt['model_name'] == name
     assert ckpt['classes'] == CLASSES
